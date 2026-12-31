@@ -12,4 +12,4 @@ Small phone app (plain Java, no libraries, no Gradle) for the LED strip in the r
 ## Working on it
 
 - `bash build.sh` tests, builds, signs and verifies `IVY Halo.apk`. What it needs is at the top of that file.
-- The commands to the strip and the call to the PC (`Light.java`) must match `src/halo.rs` in `ivy_light`; the facts about the strip are in its `README.md`.
+- The commands to the strip and the call to the PC (`Light.java`) must match `src/halo.rs` in `ivy_light`; the facts about the strip are in its `TECHNICAL.md`.
