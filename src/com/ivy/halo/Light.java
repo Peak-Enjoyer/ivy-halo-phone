@@ -14,6 +14,11 @@ final class Light {
         return new byte[] {0x56, (byte) (rgb >> 16), (byte) (rgb >> 8), (byte) rgb, 0, (byte) 0xF0, (byte) 0xAA};
     }
 
+    /** What IVY Toolbox on the PC listens for (`signal` in halo.rs): who gets the strip, and a number that is new for every call. */
+    static byte[] signal(boolean phone, int id) {
+        return new byte[] {'I', 'V', 'Y', 'H', (byte) (phone ? 1 : 0), (byte) (id >> 8), (byte) id};
+    }
+
     /** What the strip says it shows; null if this is not such an answer. */
     static final class Answer {
         boolean on;

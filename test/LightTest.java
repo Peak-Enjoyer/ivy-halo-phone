@@ -11,6 +11,7 @@ public final class LightTest {
         is(Arrays.equals(Light.power(true), new byte[] {(byte) 0xCC, 0x23, 0x33}), "on");
         is(Arrays.equals(Light.power(false), new byte[] {(byte) 0xCC, 0x24, 0x33}), "off");
         is(Arrays.equals(Light.color(0x0180FF), new byte[] {0x56, 1, (byte) 0x80, (byte) 0xFF, 0, (byte) 0xF0, (byte) 0xAA}), "color");
+        is(Arrays.equals(Light.signal(true, 0x1234), new byte[] {'I', 'V', 'Y', 'H', 1, 0x12, 0x34}) && Light.signal(false, 7)[4] == 0, "signal");
         // What the real strip answered.
         byte[] real = {0x66, (byte) 0xE3, 0x23, 0x41, 0x20, 1, 0, 0, (byte) 0xFF, 0, 3, (byte) 0x99};
         is(Light.answer(real).on && Light.answer(real).rgb == 0x0000FF, "answer");

@@ -9,7 +9,7 @@ rm -rf build; mkdir -p build/classes build/test build/dex signing
 "$J/javac" --release 17 -d build/test src/com/ivy/halo/Light.java test/LightTest.java
 "$J/java" -cp build/test com.ivy.halo.LightTest
 "$BT/aapt2" compile --dir res -o build/res.zip
-"$BT/aapt2" link -o build/raw.apk -I "$AJ" --manifest AndroidManifest.xml --min-sdk-version 33 --target-sdk-version 36 --version-code 1 --version-name 1.0 --java build/gen build/res.zip
+"$BT/aapt2" link -o build/raw.apk -I "$AJ" --manifest AndroidManifest.xml --min-sdk-version 33 --target-sdk-version 36 --version-code 2 --version-name 1.1 --java build/gen build/res.zip
 "$J/javac" --release 17 -Xlint:deprecation -cp "$AJ" -d build/classes src/com/ivy/halo/*.java $(find build/gen -name "*.java")
 "$J/java" -cp "$BT/lib/d8.jar" com.android.tools.r8.D8 --release --min-api 33 --lib "$AJ" --output build/dex $(find build/classes -name "*.class")
 "$J/jar" --update --file build/raw.apk -C build/dex classes.dex
