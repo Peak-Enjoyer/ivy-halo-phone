@@ -7,7 +7,7 @@ Small phone app (plain Java, no libraries, no Gradle) for the LED strip in the r
 - **Every change:** commit and push it right away, with a short message in plain words.
 - **Every finished version:** raise the version in `build.sh` (name and code) and `README.txt`, commit, tag, push the tag, and make a normal GitHub release ("Latest", never a pre-release) with the APK attached. Say in its notes what has not been tested.
 - **Never upload** `signing` (the key and its password) or `tools` (Google's files). `.gitignore` keeps them out. Never lose or replace the key: updates only install with the same one.
-- The repository stays **private**. Never force-push, never delete tags or releases unless the user asks.
+- The repository is **public** (set by the user on 2026-12-31): every commit, push and release is visible to anyone, so keep personal data out too. Never change that, never force-push and never delete tags or releases unless the user asks for it.
 
 ## Working on it
 
